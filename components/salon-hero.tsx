@@ -50,14 +50,14 @@ function SocialRail() {
       <a
         href="#"
         aria-label="Facebook"
-        className="text-white/55 transition-colors hover:text-brand"
+        className="text-white/55 transition-colors hover:text-brand-hover"
       >
         <FacebookIcon className="size-4" />
       </a>
       <a
         href="#"
         aria-label="Instagram"
-        className="text-white/55 transition-colors hover:text-brand"
+        className="text-white/55 transition-colors hover:text-brand-hover"
       >
         <InstagramIcon className="size-4" />
       </a>
@@ -103,7 +103,7 @@ function InfoRow({
       {href ? (
         <a
           href={href}
-          className="text-white/90 transition-colors hover:text-brand"
+          className="text-white/90 transition-colors hover:text-brand-hover"
         >
           {value}
         </a>
@@ -148,7 +148,7 @@ export function SalonHero() {
               href="#services"
               className={cn(
                 buttonVariants({ size: "lg" }),
-                "mt-9 h-12 rounded-sm bg-brand px-6 text-sm font-semibold tracking-wide text-white shadow-lg shadow-black/40 hover:bg-brand/90"
+                "mt-9 h-12 rounded-sm bg-brand px-6 text-sm font-semibold tracking-wide text-white shadow-lg shadow-black/40 hover:bg-brand-hover"
               )}
             >
               Explore Services
@@ -170,7 +170,7 @@ export function SalonHero() {
                   "relative h-20 w-20 shrink-0 overflow-hidden border-2 transition sm:h-24 sm:w-24",
                   activeThumb === index
                     ? "border-brand p-1"
-                    : "border-transparent opacity-60 hover:opacity-100"
+                    : "border-transparent opacity-60 hover:border-brand/60 hover:opacity-100"
                 )}
               >
                 <span className="relative block h-full w-full overflow-hidden">

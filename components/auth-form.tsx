@@ -165,14 +165,14 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
             By creating an account you agree to our{" "}
             <a
               href="#terms"
-              className="text-white/60 underline underline-offset-2 hover:text-brand"
+              className="text-white/60 underline underline-offset-2 hover:text-brand-hover"
             >
               Terms of Service
             </a>{" "}
             and{" "}
             <a
               href="#privacy"
-              className="text-white/60 underline underline-offset-2 hover:text-brand"
+              className="text-white/60 underline underline-offset-2 hover:text-brand-hover"
             >
               Privacy Policy
             </a>
@@ -183,7 +183,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
         <Button
           type="submit"
           size="lg"
-          className="h-11 w-full rounded-sm bg-brand text-sm font-semibold text-white hover:bg-brand/90"
+          className="h-11 w-full rounded-sm bg-brand text-sm font-semibold text-white hover:bg-brand-hover"
         >
           {isSignin ? "Sign In" : "Create Account"}
         </Button>

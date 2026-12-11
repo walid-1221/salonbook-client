@@ -92,7 +92,7 @@ function DesktopNav() {
           <DropdownMenuTrigger
             className={cn(
               "group flex items-center gap-1.5 rounded-sm py-2 text-[0.9rem] font-medium text-white/85 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white/30",
-              item.active && "text-brand hover:text-brand"
+                    item.active && "text-brand hover:text-brand-hover"
             )}
           >
             {item.label}
@@ -150,7 +150,7 @@ function MobileMenu() {
                   href={item.href}
                   className={cn(
                     "flex items-center justify-between rounded-sm border-b border-white/5 px-2 py-3.5 font-heading text-lg font-medium text-white/85 transition-colors hover:text-white",
-                    item.active && "text-brand hover:text-brand"
+              item.active && "text-brand hover:text-brand-hover"
                   )}
                 />
               }
@@ -169,7 +169,7 @@ function MobileMenu() {
                 href="#booking"
                 className={cn(
                   buttonVariants({ size: "lg" }),
-                  "h-11 w-full rounded-sm bg-brand font-semibold text-white hover:bg-brand/90"
+                  "h-11 w-full rounded-sm bg-brand font-semibold text-white hover:bg-brand-hover"
                 )}
               />
             }
@@ -199,7 +199,7 @@ export function SiteHeader() {
               href="/signin"
               className={cn(
                 buttonVariants({ variant: "ghost" }),
-                "h-9 rounded-sm border border-white/15 px-2.5 text-xs font-semibold text-white hover:bg-white/10 hover:text-white sm:h-10 sm:px-4 sm:text-sm"
+                "h-9 rounded-sm border border-white/15 px-2.5 text-xs font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/10 hover:text-white sm:h-10 sm:px-4 sm:text-sm"
               )}
             >
               Sign In
@@ -208,7 +208,7 @@ export function SiteHeader() {
               href="/signup"
               className={cn(
                 buttonVariants(),
-                "h-9 rounded-sm bg-brand px-2.5 text-xs font-semibold text-white hover:bg-brand/90 sm:h-10 sm:px-4 sm:text-sm"
+                "h-9 rounded-sm bg-brand px-2.5 text-xs font-semibold text-white hover:bg-brand-hover sm:h-10 sm:px-4 sm:text-sm"
               )}
             >
               Sign Up
