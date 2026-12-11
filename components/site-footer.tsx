@@ -7,21 +7,21 @@ import { buttonVariants } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 
 const usefulLinks = [
-  { label: "Overview", href: "/#home" },
-  { label: "About Us", href: "/#about" },
-  { label: "Pricing", href: "/#pricing" },
-  { label: "Solutions", href: "/#services" },
-  { label: "Features", href: "/#services" },
-  { label: "Blogs", href: "/#pages" },
+  { label: "Overview", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Solutions", href: "/services" },
+  { label: "Features", href: "/services" },
+  { label: "Blogs", href: "/pages" },
 ] as const
 
 const pageLinks = [
-  { label: "Waxing", href: "/#services" },
-  { label: "Body Treatments", href: "/#services" },
-  { label: "Bridal Makeup", href: "/#services" },
-  { label: "Event Makeup", href: "/#services" },
-  { label: "Makeup Lessons", href: "/#services" },
-  { label: "Waxing Services", href: "/#services" },
+  { label: "Waxing", href: "/services" },
+  { label: "Body Treatments", href: "/services" },
+  { label: "Bridal Makeup", href: "/services" },
+  { label: "Event Makeup", href: "/services" },
+  { label: "Makeup Lessons", href: "/services" },
+  { label: "Waxing Services", href: "/services" },
 ] as const
 
 function FacebookIcon({ className }: { className?: string }) {
@@ -81,10 +81,10 @@ function InstagramIcon({ className }: { className?: string }) {
 }
 
 const socialLinks = [
-  { label: "Facebook", href: "#", Icon: FacebookIcon },
-  { label: "LinkedIn", href: "#", Icon: LinkedinIcon },
-  { label: "YouTube", href: "#", Icon: YoutubeIcon },
-  { label: "Instagram", href: "#", Icon: InstagramIcon },
+  { label: "Facebook", href: "https://www.facebook.com", Icon: FacebookIcon },
+  { label: "LinkedIn", href: "https://www.linkedin.com", Icon: LinkedinIcon },
+  { label: "YouTube", href: "https://www.youtube.com", Icon: YoutubeIcon },
+  { label: "Instagram", href: "https://www.instagram.com", Icon: InstagramIcon },
 ] as const
 
 function FooterColumn({
@@ -138,7 +138,7 @@ export function SiteFooter() {
               personal care.
             </p>
             <Link
-              href="/#booking"
+              href="/booking-packages"
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "mt-7 h-11 rounded-sm bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-hover"
@@ -191,14 +191,14 @@ export function SiteFooter() {
           </p>
           <div className="flex items-center gap-3">
             <Link
-              href="#privacy"
+              href="/privacy"
               className="text-white/55 transition-colors hover:text-brand"
             >
               Privacy Policy
             </Link>
             <span className="size-1 rounded-full bg-brand" />
             <Link
-              href="#terms"
+              href="/terms"
               className="text-white/55 transition-colors hover:text-brand"
             >
               Terms & Conditions

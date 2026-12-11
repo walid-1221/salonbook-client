@@ -48,14 +48,14 @@ function SocialRail() {
   return (
     <div className="absolute top-1/2 right-5 hidden -translate-y-1/2 flex-col items-center gap-5 xl:flex">
       <a
-        href="#"
+        href="https://www.facebook.com"
         aria-label="Facebook"
         className="text-white/55 transition-colors hover:text-brand-hover"
       >
         <FacebookIcon className="size-4" />
       </a>
       <a
-        href="#"
+        href="https://www.instagram.com"
         aria-label="Instagram"
         className="text-white/55 transition-colors hover:text-brand-hover"
       >
@@ -145,7 +145,7 @@ export function SalonHero() {
               An Exclusive Salon Experience for the Modern You
             </h1>
             <a
-              href="#services"
+              href="/services"
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "mt-9 h-12 rounded-sm bg-brand px-6 text-sm font-semibold tracking-wide text-white shadow-lg shadow-black/40 hover:bg-brand-hover"

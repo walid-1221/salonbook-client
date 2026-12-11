@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { CalendarDays, ChevronDown, Menu } from "lucide-react"
+import { CalendarDays, ChevronDown, LogOut, Menu, User } from "lucide-react"
 import { cn } from "cn"
 
 import { authClient, useSession } from "@/lib/auth-client"
@@ -12,6 +12,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
@@ -28,54 +29,54 @@ import {
 const navItems = [
   {
     label: "Home",
-    href: "#home",
+    href: "/",
     active: true,
     links: [
-      { label: "Overview", href: "#home" },
-      { label: "About Us", href: "#about" },
-      { label: "Testimonials", href: "#testimonials" },
+      { label: "Overview", href: "/" },
+      { label: "About Us", href: "/about" },
+      { label: "Testimonials", href: "/testimonials" },
     ],
   },
   {
     label: "Services",
-    href: "#services",
+    href: "/services",
     active: false,
     links: [
-      { label: "Haircut & Styling", href: "#services" },
-      { label: "Beard Grooming", href: "#services" },
-      { label: "Hair Coloring", href: "#services" },
-      { label: "Facial & Spa", href: "#services" },
+      { label: "Haircut & Styling", href: "/services" },
+      { label: "Beard Grooming", href: "/services" },
+      { label: "Hair Coloring", href: "/services" },
+      { label: "Facial & Spa", href: "/services" },
     ],
   },
   {
     label: "Booking",
-    href: "#booking",
+    href: "/booking-packages",
     active: false,
     links: [
-      { label: "Book Appointment", href: "#booking" },
-      { label: "Our Barbers", href: "#team" },
-      { label: "Opening Hours", href: "#hours" },
+      { label: "Book Appointment", href: "/booking-packages" },
+      { label: "Our Barbers", href: "/team" },
+      { label: "Opening Hours", href: "/hours" },
     ],
   },
   {
     label: "Shop",
-    href: "#shop",
+    href: "/shop",
     active: false,
     links: [
-      { label: "Hair Products", href: "#shop" },
-      { label: "Beard Care", href: "#shop" },
-      { label: "Gift Cards", href: "#shop" },
+      { label: "Hair Products", href: "/shop" },
+      { label: "Beard Care", href: "/shop" },
+      { label: "Gift Cards", href: "/shop" },
     ],
   },
   {
     label: "Pages",
-    href: "#pages",
+    href: "/pages",
     active: false,
     links: [
-      { label: "Gallery", href: "#gallery" },
-      { label: "Pricing", href: "#pricing" },
-      { label: "Contact", href: "#contact" },
-      { label: "FAQ", href: "#faq" },
+      { label: "Gallery", href: "/gallery" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "Contact", href: "/contact" },
+      { label: "FAQ", href: "/faq" },
     ],
   },
 ] as const
@@ -101,18 +102,20 @@ function DesktopNav() {
             <ChevronDown className="size-3.5 transition-transform duration-200 group-data-popup-open:rotate-180" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className={menuSurface}>
-            <DropdownMenuLabel className="px-2.5 text-[0.65rem] font-semibold tracking-[0.18em] text-white/35 uppercase">
-              {item.label}
-            </DropdownMenuLabel>
-            {item.links.map((link) => (
-              <DropdownMenuItem
-                key={link.label}
-                render={<a href={link.href} />}
-                className={menuItem}
-              >
-                {link.label}
-              </DropdownMenuItem>
-            ))}
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="px-2.5 text-[0.65rem] font-semibold tracking-[0.18em] text-white/35 uppercase">
+                {item.label}
+              </DropdownMenuLabel>
+              {item.links.map((link) => (
+                <DropdownMenuItem
+                  key={link.label}
+                  render={<a href={link.href} />}
+                  className={menuItem}
+                >
+                  {link.label}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
       ))}
@@ -169,6 +172,7 @@ function AccountButtons() {
 
   async function handleSignOut() {
     await authClient.signOut()
+    router.replace("/")
     router.refresh()
   }
 
@@ -182,24 +186,28 @@ function AccountButtons() {
         <ChevronDown className="size-3.5 transition-transform group-data-popup-open:rotate-180" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className={menuSurface}>
-        <DropdownMenuLabel className="px-2.5 text-[0.65rem] font-semibold tracking-[0.18em] text-white/35 uppercase">
-          Account
-        </DropdownMenuLabel>
-        <div className="truncate px-2.5 pb-1.5 text-xs text-white/45">
-          {session.user.email}
-        </div>
-        <DropdownMenuItem
-          render={<Link href="/#account" />}
-          className={menuItem}
-        >
-          My Account
-        </DropdownMenuItem>
-        <DropdownMenuItem
-          onClick={handleSignOut}
-          className={cn(menuItem, "cursor-pointer")}
-        >
-          Sign Out
-        </DropdownMenuItem>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="px-2.5 text-[0.65rem] font-semibold tracking-[0.18em] text-white/35 uppercase">
+            Account
+          </DropdownMenuLabel>
+          <div className="truncate px-2.5 pb-1.5 text-xs text-white/45">
+            {session.user.email}
+          </div>
+          <DropdownMenuItem
+            render={<Link href="/profile" />}
+            className={cn(menuItem, "cursor-pointer")}
+          >
+            <User className="size-3.5" />
+            View Profile
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={handleSignOut}
+            className={cn(menuItem, "cursor-pointer")}
+          >
+            <LogOut className="size-3.5" />
+            Logout
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   )
@@ -253,7 +261,7 @@ function MobileMenu() {
           <SheetClose
             render={
               <a
-                href="#booking"
+                href="/booking-packages"
                 className={cn(
                   buttonVariants({ size: "lg" }),
                   "h-11 w-full rounded-sm bg-brand font-semibold text-white hover:bg-brand-hover"

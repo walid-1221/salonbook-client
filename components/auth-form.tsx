@@ -213,7 +213,7 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
             </Label>
             {isSignin && (
               <a
-                href="#forgot-password"
+                href="/forgot-password"
                 className="text-xs font-medium text-brand hover:underline"
               >
                 Forgot password?
@@ -263,14 +263,14 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
           <p className="text-xs leading-relaxed text-white/35">
             By creating an account you agree to our{" "}
             <a
-              href="#terms"
+              href="/terms"
               className="text-white/60 underline underline-offset-2 hover:text-brand-hover"
             >
               Terms of Service
             </a>{" "}
             and{" "}
             <a
-              href="#privacy"
+              href="/privacy"
               className="text-white/60 underline underline-offset-2 hover:text-brand-hover"
             >
               Privacy Policy
