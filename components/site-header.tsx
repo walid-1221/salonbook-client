@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { CalendarDays, ChevronDown, LogOut, Menu, User } from "lucide-react"
+import { CalendarDays, LogOut, Menu, User, Star } from "lucide-react"
 import { cn } from "cn"
 
 import { authClient, useSession } from "@/lib/auth-client"
@@ -26,58 +26,22 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 
+// ✅ Pages বাদ দেওয়া হয়েছে এবং Review Us যোগ করা হয়েছে
 const navItems = [
   {
     label: "Home",
     href: "/",
     active: true,
-    links: [
-      { label: "Overview", href: "/" },
-      { label: "About Us", href: "/about" },
-      { label: "Testimonials", href: "/testimonials" },
-    ],
   },
   {
-    label: "Services",
-    href: "/services",
-    active: false,
-    links: [
-      { label: "Haircut & Styling", href: "/services" },
-      { label: "Beard Grooming", href: "/services" },
-      { label: "Hair Coloring", href: "/services" },
-      { label: "Facial & Spa", href: "/services" },
-    ],
-  },
-  {
-    label: "Booking",
+    label: "Packages",
     href: "/booking-packages",
     active: false,
-    links: [
-      { label: "Book Appointment", href: "/booking-packages" },
-      { label: "Our Barbers", href: "/team" },
-      { label: "Opening Hours", href: "/hours" },
-    ],
   },
   {
-    label: "Shop",
-    href: "/shop",
+    label: "Review Us",
+    href: "/review",
     active: false,
-    links: [
-      { label: "Hair Products", href: "/shop" },
-      { label: "Beard Care", href: "/shop" },
-      { label: "Gift Cards", href: "/shop" },
-    ],
-  },
-  {
-    label: "Pages",
-    href: "/pages",
-    active: false,
-    links: [
-      { label: "Gallery", href: "/gallery" },
-      { label: "Pricing", href: "/pricing" },
-      { label: "Contact", href: "/contact" },
-      { label: "FAQ", href: "/faq" },
-    ],
   },
 ] as const
 
@@ -91,33 +55,16 @@ function DesktopNav() {
   return (
     <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex">
       {navItems.map((item) => (
-        <DropdownMenu key={item.label}>
-          <DropdownMenuTrigger
-            className={cn(
-              "group flex items-center gap-1.5 rounded-sm py-2 text-[0.9rem] font-medium text-white/85 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white/30",
-                    item.active && "text-brand hover:text-brand-hover"
-            )}
-          >
-            {item.label}
-            <ChevronDown className="size-3.5 transition-transform duration-200 group-data-popup-open:rotate-180" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className={menuSurface}>
-            <DropdownMenuGroup>
-              <DropdownMenuLabel className="px-2.5 text-[0.65rem] font-semibold tracking-[0.18em] text-white/35 uppercase">
-                {item.label}
-              </DropdownMenuLabel>
-              {item.links.map((link) => (
-                <DropdownMenuItem
-                  key={link.label}
-                  render={<a href={link.href} />}
-                  className={menuItem}
-                >
-                  {link.label}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <Link
+          key={item.label}
+          href={item.href}
+          className={cn(
+            "rounded-sm py-2 text-[0.9rem] font-medium text-white/85 outline-none transition-colors hover:text-white",
+            item.active && "text-brand hover:text-brand-hover"
+          )}
+        >
+          {item.label}
+        </Link>
       ))}
     </nav>
   )
@@ -183,7 +130,6 @@ function AccountButtons() {
           {initials}
         </span>
         <span className="hidden max-w-24 truncate sm:inline">{name}</span>
-        <ChevronDown className="size-3.5 transition-transform group-data-popup-open:rotate-180" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className={menuSurface}>
         <DropdownMenuGroup>
@@ -241,11 +187,11 @@ function MobileMenu() {
             <SheetClose
               key={item.label}
               render={
-                <a
+                <Link
                   href={item.href}
                   className={cn(
                     "flex items-center justify-between rounded-sm border-b border-white/5 px-2 py-3.5 font-heading text-lg font-medium text-white/85 transition-colors hover:text-white",
-              item.active && "text-brand hover:text-brand-hover"
+                    item.active && "text-brand hover:text-brand-hover"
                   )}
                 />
               }
@@ -260,7 +206,7 @@ function MobileMenu() {
           </p>
           <SheetClose
             render={
-              <a
+              <Link
                 href="/booking-packages"
                 className={cn(
                   buttonVariants({ size: "lg" }),
