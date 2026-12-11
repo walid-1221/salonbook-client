@@ -2,8 +2,10 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { Eye, EyeOff, Lock, Mail, User } from "lucide-react"
+import { useRouter } from "next/navigation"
+import { Eye, EyeOff, LoaderCircle, Lock, Mail, User } from "lucide-react"
 
+import { authClient } from "@/lib/auth-client"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
@@ -37,16 +39,108 @@ function GoogleIcon({ className }: { className?: string }) {
 
 export function AuthForm({ mode }: { mode: AuthMode }) {
   const [showPassword, setShowPassword] = React.useState(false)
+  const [rememberMe, setRememberMe] = React.useState(true)
+  const [pending, setPending] = React.useState<"email" | "google" | null>(null)
+  const [error, setError] = React.useState<string | null>(null)
   const [notice, setNotice] = React.useState<string | null>(null)
   const isSignin = mode === "signin"
+  const isLoading = pending !== null
+  const router = useRouter()
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleGoogleSignIn() {
+    setError(null)
+    setNotice(null)
+    setPending("google")
+
+    try {
+      const { error: authError } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/",
+      })
+
+      if (authError) {
+        setError(authError.message ?? "Unable to continue with Google.")
+      }
+    } catch (cause) {
+      setError(
+        cause instanceof Error
+          ? cause.message
+          : "Unable to continue with Google."
+      )
+    } finally {
+      setPending(null)
+    }
+  }
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setNotice(
-      `Demo form only — connect your authentication API to enable ${
-        isSignin ? "signing in" : "signing up"
-      }.`
-    )
+    setError(null)
+    setNotice(null)
+    setPending("email")
+
+    const formData = new FormData(event.currentTarget)
+    const email = String(formData.get("email") ?? "")
+    const password = String(formData.get("password") ?? "")
+    const name = String(formData.get("name") ?? "")
+
+    const payload = isSignin
+      ? { email, password, rememberMe, callbackURL: "/" }
+      : { name, email, password, callbackURL: "/" }
+
+    if (process.env.NODE_ENV !== "production") {
+      console.log(
+        `[DreamSalon ${isSignin ? "sign-in" : "sign-up"}] form data:`,
+        JSON.stringify(
+          { ...payload, password: "[redacted]" },
+          null,
+          2
+        )
+      )
+    }
+
+    try {
+      if (isSignin) {
+        const { error: authError } = await authClient.signIn.email({
+          email,
+          password,
+          rememberMe,
+          callbackURL: "/",
+        })
+
+        if (authError) {
+          console.error("[DreamSalon sign-in] failed:", authError)
+          setError(authError.message ?? "Incorrect email or password.")
+          return
+        }
+      } else {
+        const { error: authError } = await authClient.signUp.email({
+          email,
+          password,
+          name,
+          callbackURL: "/",
+        })
+
+        if (authError) {
+          console.error("[DreamSalon sign-up] failed:", authError)
+          setError(
+            authError.message ??
+              "Unable to create your account. Check your database connection."
+          )
+          return
+        }
+      }
+
+      router.push("/")
+      router.refresh()
+    } catch (cause) {
+      setError(
+        cause instanceof Error
+          ? cause.message
+          : "Something went wrong. Please try again."
+      )
+    } finally {
+      setPending(null)
+    }
   }
 
   return (
@@ -54,12 +148,15 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
       <Button
         type="button"
         variant="outline"
-        onClick={() =>
-          setNotice("Google authentication is not connected in this demo.")
-        }
+        onClick={handleGoogleSignIn}
+        disabled={isLoading}
         className="h-11 w-full rounded-sm border-white/15 bg-white text-[0.9rem] font-semibold text-[#1f1f1f] hover:bg-white/90"
       >
-        <GoogleIcon className="size-4" />
+        {pending === "google" ? (
+          <LoaderCircle className="size-4 animate-spin" />
+        ) : (
+          <GoogleIcon className="size-4" />
+        )}
         Continue with Google
       </Button>
 
@@ -155,6 +252,8 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
             <label className="flex items-center gap-2 text-sm text-white/55">
               <Checkbox
                 name="remember"
+                checked={rememberMe}
+                onCheckedChange={(checked) => setRememberMe(checked === true)}
                 className="border-white/20 data-checked:border-brand data-checked:bg-brand"
               />
               Remember me
@@ -183,10 +282,23 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
         <Button
           type="submit"
           size="lg"
+          disabled={isLoading}
           className="h-11 w-full rounded-sm bg-brand text-sm font-semibold text-white hover:bg-brand-hover"
         >
+          {pending === "email" && (
+            <LoaderCircle className="size-4 animate-spin" />
+          )}
           {isSignin ? "Sign In" : "Create Account"}
         </Button>
+
+        {error && (
+          <p
+            role="alert"
+            className="rounded-sm border border-red-500/25 bg-red-500/10 px-3 py-2 text-xs text-red-300"
+          >
+            {error}
+          </p>
+        )}
 
         {notice && (
           <p

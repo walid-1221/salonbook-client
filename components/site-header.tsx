@@ -2,9 +2,11 @@
 
 import * as React from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { CalendarDays, ChevronDown, Menu } from "lucide-react"
 import { cn } from "cn"
 
+import { authClient, useSession } from "@/lib/auth-client"
 import { Logo } from "@/components/logo"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
@@ -118,6 +120,91 @@ function DesktopNav() {
   )
 }
 
+function AuthLinks() {
+  return (
+    <>
+      <Link
+        href="/signin"
+        className={cn(
+          buttonVariants({ variant: "ghost" }),
+          "h-9 rounded-sm border border-white/15 px-2.5 text-xs font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/10 hover:text-white sm:h-10 sm:px-4 sm:text-sm"
+        )}
+      >
+        Sign In
+      </Link>
+      <Link
+        href="/signup"
+        className={cn(
+          buttonVariants(),
+          "h-9 rounded-sm bg-brand px-2.5 text-xs font-semibold text-white hover:bg-brand-hover sm:h-10 sm:px-4 sm:text-sm"
+        )}
+      >
+        Sign Up
+      </Link>
+    </>
+  )
+}
+
+function AccountButtons() {
+  const { data: session, isPending } = useSession()
+  const router = useRouter()
+
+  if (isPending) {
+    return (
+      <div className="h-9 w-[118px] animate-pulse rounded-sm bg-white/10 sm:h-10" />
+    )
+  }
+
+  if (!session) {
+    return <AuthLinks />
+  }
+
+  const name = session.user.name?.trim() || session.user.email
+  const initials =
+    name
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part.charAt(0).toUpperCase())
+      .join("") || "D"
+
+  async function handleSignOut() {
+    await authClient.signOut()
+    router.refresh()
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger className="group flex items-center gap-2 rounded-sm p-1 text-sm text-white/80 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white/30">
+        <span className="grid size-8 place-items-center rounded-full bg-brand text-xs font-bold text-white uppercase">
+          {initials}
+        </span>
+        <span className="hidden max-w-24 truncate sm:inline">{name}</span>
+        <ChevronDown className="size-3.5 transition-transform group-data-popup-open:rotate-180" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className={menuSurface}>
+        <DropdownMenuLabel className="px-2.5 text-[0.65rem] font-semibold tracking-[0.18em] text-white/35 uppercase">
+          Account
+        </DropdownMenuLabel>
+        <div className="truncate px-2.5 pb-1.5 text-xs text-white/45">
+          {session.user.email}
+        </div>
+        <DropdownMenuItem
+          render={<Link href="/#account" />}
+          className={menuItem}
+        >
+          My Account
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          onClick={handleSignOut}
+          className={cn(menuItem, "cursor-pointer")}
+        >
+          Sign Out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
 function MobileMenu() {
   return (
     <Sheet>
@@ -195,24 +282,7 @@ export function SiteHeader() {
           </div>
           <Logo />
           <div className="flex items-center justify-end gap-1.5 sm:gap-2">
-            <Link
-              href="/signin"
-              className={cn(
-                buttonVariants({ variant: "ghost" }),
-                "h-9 rounded-sm border border-white/15 px-2.5 text-xs font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/10 hover:text-white sm:h-10 sm:px-4 sm:text-sm"
-              )}
-            >
-              Sign In
-            </Link>
-            <Link
-              href="/signup"
-              className={cn(
-                buttonVariants(),
-                "h-9 rounded-sm bg-brand px-2.5 text-xs font-semibold text-white hover:bg-brand-hover sm:h-10 sm:px-4 sm:text-sm"
-              )}
-            >
-              Sign Up
-            </Link>
+            <AccountButtons />
           </div>
         </div>
       </div>
