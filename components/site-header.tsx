@@ -1,0 +1,221 @@
+"use client"
+
+import * as React from "react"
+import Link from "next/link"
+import { CalendarDays, ChevronDown, Menu } from "lucide-react"
+import { cn } from "cn"
+
+import { Logo } from "@/components/logo"
+import { Button, buttonVariants } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
+
+const navItems = [
+  {
+    label: "Home",
+    href: "#home",
+    active: true,
+    links: [
+      { label: "Overview", href: "#home" },
+      { label: "About Us", href: "#about" },
+      { label: "Testimonials", href: "#testimonials" },
+    ],
+  },
+  {
+    label: "Services",
+    href: "#services",
+    active: false,
+    links: [
+      { label: "Haircut & Styling", href: "#services" },
+      { label: "Beard Grooming", href: "#services" },
+      { label: "Hair Coloring", href: "#services" },
+      { label: "Facial & Spa", href: "#services" },
+    ],
+  },
+  {
+    label: "Booking",
+    href: "#booking",
+    active: false,
+    links: [
+      { label: "Book Appointment", href: "#booking" },
+      { label: "Our Barbers", href: "#team" },
+      { label: "Opening Hours", href: "#hours" },
+    ],
+  },
+  {
+    label: "Shop",
+    href: "#shop",
+    active: false,
+    links: [
+      { label: "Hair Products", href: "#shop" },
+      { label: "Beard Care", href: "#shop" },
+      { label: "Gift Cards", href: "#shop" },
+    ],
+  },
+  {
+    label: "Pages",
+    href: "#pages",
+    active: false,
+    links: [
+      { label: "Gallery", href: "#gallery" },
+      { label: "Pricing", href: "#pricing" },
+      { label: "Contact", href: "#contact" },
+      { label: "FAQ", href: "#faq" },
+    ],
+  },
+] as const
+
+const menuSurface =
+  "w-auto min-w-48 rounded-md border border-white/10 bg-[#121110] p-1.5 text-white shadow-2xl shadow-black/60 ring-0"
+
+const menuItem =
+  "rounded-sm px-2.5 py-2 text-[0.82rem] text-white/70 focus:bg-brand/15 focus:text-white data-highlighted:bg-brand/15 data-highlighted:text-white"
+
+function DesktopNav() {
+  return (
+    <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex">
+      {navItems.map((item) => (
+        <DropdownMenu key={item.label}>
+          <DropdownMenuTrigger
+            className={cn(
+              "group flex items-center gap-1.5 rounded-sm py-2 text-[0.9rem] font-medium text-white/85 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-white/30",
+              item.active && "text-brand hover:text-brand"
+            )}
+          >
+            {item.label}
+            <ChevronDown className="size-3.5 transition-transform duration-200 group-data-popup-open:rotate-180" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className={menuSurface}>
+            <DropdownMenuLabel className="px-2.5 text-[0.65rem] font-semibold tracking-[0.18em] text-white/35 uppercase">
+              {item.label}
+            </DropdownMenuLabel>
+            {item.links.map((link) => (
+              <DropdownMenuItem
+                key={link.label}
+                render={<a href={link.href} />}
+                className={menuItem}
+              >
+                {link.label}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ))}
+    </nav>
+  )
+}
+
+function MobileMenu() {
+  return (
+    <Sheet>
+      <SheetTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon-lg"
+            aria-label="Open menu"
+            className="size-10 text-white/85 hover:bg-white/10 hover:text-white lg:hidden"
+          />
+        }
+      >
+        <Menu className="size-5" />
+      </SheetTrigger>
+      <SheetContent
+        side="left"
+        className="w-[85%] border-white/10 bg-[#0d0c0b] text-white sm:max-w-sm"
+      >
+        <SheetHeader className="pb-4">
+          <SheetTitle className="sr-only">Main menu</SheetTitle>
+          <Logo />
+        </SheetHeader>
+        <nav aria-label="Mobile navigation" className="flex flex-col gap-1 px-3">
+          {navItems.map((item) => (
+            <SheetClose
+              key={item.label}
+              render={
+                <a
+                  href={item.href}
+                  className={cn(
+                    "flex items-center justify-between rounded-sm border-b border-white/5 px-2 py-3.5 font-heading text-lg font-medium text-white/85 transition-colors hover:text-white",
+                    item.active && "text-brand hover:text-brand"
+                  )}
+                />
+              }
+            >
+              {item.label}
+            </SheetClose>
+          ))}
+        </nav>
+        <div className="mt-auto border-t border-white/10 p-4">
+          <p className="mb-3 text-xs tracking-[0.18em] text-white/35 uppercase">
+            Mon – Sun · 9:30 AM – 9:30 PM
+          </p>
+          <SheetClose
+            render={
+              <a
+                href="#booking"
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "h-11 w-full rounded-sm bg-brand font-semibold text-white hover:bg-brand/90"
+                )}
+              />
+            }
+          >
+            <CalendarDays className="size-4" />
+            Book Appointment
+          </SheetClose>
+        </div>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+export function SiteHeader() {
+  return (
+    <header className="absolute inset-x-0 top-0 z-40">
+      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/25 to-transparent" />
+      <div className="relative mx-auto flex h-20 w-full max-w-[1440px] items-center px-5 sm:px-8 lg:px-10">
+        <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-3">
+          <div className="flex items-center">
+            <MobileMenu />
+            <DesktopNav />
+          </div>
+          <Logo />
+          <div className="flex items-center justify-end gap-1.5 sm:gap-2">
+            <Link
+              href="/signin"
+              className={cn(
+                buttonVariants({ variant: "ghost" }),
+                "h-9 rounded-sm border border-white/15 px-2.5 text-xs font-semibold text-white hover:bg-white/10 hover:text-white sm:h-10 sm:px-4 sm:text-sm"
+              )}
+            >
+              Sign In
+            </Link>
+            <Link
+              href="/signup"
+              className={cn(
+                buttonVariants(),
+                "h-9 rounded-sm bg-brand px-2.5 text-xs font-semibold text-white hover:bg-brand/90 sm:h-10 sm:px-4 sm:text-sm"
+              )}
+            >
+              Sign Up
+            </Link>
+          </div>
+        </div>
+      </div>
+    </header>
+  )
+}
